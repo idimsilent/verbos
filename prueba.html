@@ -402,6 +402,24 @@ tr.as .tick{background:var(--ok);border-color:var(--ok)}
 .tmpw{display:block;font-size:40px;font-weight:800;letter-spacing:.1em;color:var(--ink);text-align:center;margin:14px 0;background:var(--panel);border-radius:14px;padding:8px}
 .md #mdi{margin-top:4px}
 .md.mwide{width:min(100%,640px)}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:10px 0 4px}
+.rbar .search{flex:1;min-width:220px;margin:0}
+.rcount{margin:10px 0 8px}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rrow{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:10px 14px;border:2px solid transparent}
+.rrow.isT{border-color:color-mix(in srgb,var(--f1) 35%,transparent)}
+.rrow .av{width:42px;height:42px}
+.rav{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--f1);flex:none}
+.rinfo{flex:1;display:grid;line-height:1.25;min-width:0}
+.rinfo b,.rinfo small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rinfo small{color:var(--mut)}
+.rbadge{font-size:13px;font-weight:800;border-radius:99px;padding:3px 12px;white-space:nowrap}
+.rbadge.s{background:var(--panel);color:var(--mut)}
+.rbadge.t{background:var(--pri);color:var(--prink)}
+.rbadge.m{background:#f6d468;color:#4a3203}
+.rrow .btn{flex:none;min-width:124px}
+.rnone{min-width:124px}
+@media(max-width:600px){.rrow{flex-wrap:wrap}.rinfo{flex-basis:calc(100% - 60px)}.rrow .btn{margin-left:auto}.rnone{display:none}}
 .verl{text-align:center;margin:14px 0 0;font-size:12.5px;opacity:.75}
 .md.wide{width:min(100%,480px);max-height:calc(100svh - 32px);overflow:auto}
 .md .gh{margin-bottom:4px}
@@ -878,7 +896,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const BASE=location.origin+location.pathname;
-const VER='5 (27 nov, 21:00)';
+const VER='6 (27 nov, 21:30)';
 let T=15000;const NQ=10,PRE=3000;
 const FORMS={inf:'Infinitive',past:'Past simple',pp:'Past participle'},FC={inf:'f1',past:'f2',pp:'f3'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -910,7 +928,7 @@ const clearHash=()=>{try{const q=new URLSearchParams(location.search);q.delete('
 
 /* ---------- iconos ---------- */
 const svgI=(d,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',quiz:'M13 2L4 14h7l-1 8 9-12h-7z',verbs:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',groups:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',son:'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',soff:'M11 5L6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',back:'M15 18l-6-6 6-6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',grip:'M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h.01M20 14h.01',x:'M18 6L6 18M6 6l12 12',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',redo:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',cards:'M3 7h13v14H3zM8 3h13v14',spk:'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7',dl:'M12 3v12M7 10l5 5 5-5M5 21h14',copy:'M9 9h11v11H9zM5 15H4V4h11v1',full:'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',fsx:'M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3',museo:'M3 21h18M5 21v-9M10 21v-9M14 21v-9M19 21v-9M2 9l10-6 10 6z',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',check:'M5 12l5 5 9-10',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'};
+const I={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',quiz:'M13 2L4 14h7l-1 8 9-12h-7z',verbs:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',groups:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',son:'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',soff:'M11 5L6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',back:'M15 18l-6-6 6-6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',grip:'M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h.01M20 14h.01',x:'M18 6L6 18M6 6l12 12',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',redo:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',cards:'M3 7h13v14H3zM8 3h13v14',spk:'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7',dl:'M12 3v12M7 10l5 5 5-5M5 21h14',copy:'M9 9h11v11H9zM5 15H4V4h11v1',full:'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',fsx:'M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3',museo:'M3 21h18M5 21v-9M10 21v-9M14 21v-9M19 21v-9M2 9l10-6 10 6z',key:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',check:'M5 12l5 5 9-10',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'};
 const PLAY='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
 const big=(d,s=56)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const CHK=big('M5 12l5 5L20 7',24),OKI=big('M5 12l5 5L20 7'),KOI=big('M6 6l12 12M18 6L6 18'),TIMEI=big('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2');
@@ -976,11 +994,11 @@ const qrSvg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createS
 
 /* ---------- estado y datos ---------- */
 let FB=null,me=null,scr='load',tab='home',auth=HJ?'reg':'home',err='',authU='',rf={n:'',ap:'',c:HJ,m:''},fsent='',registering=false,orphan=null,dbWarned=false,scanStop=null;
-let verbs=[],groups=[],perms={},results=[],myRes=[],globRes=[],accounts=[],codes=[],subs=[],hw=[],study=null,selU=null,wg='*',hwDraft=null;
+let roleCheck=0,accAll=[],admins=[],admSet=new Set(),rq='',rf2='all',verbs=[],groups=[],perms={},results=[],myRes=[],globRes=[],accounts=[],codes=[],subs=[],hw=[],study=null,selU=null,wg='*',hwDraft=null;
 let flt='mine',mode=LS.get('vb_mode')||'mix',selG='*',assign=null,vq='',editId=null,qcfg={g:'*',n:10,sec:15},test=null,deckT=null,codeT=null;
 let room=null,rcode='',players=[],answers=[],rsub=[],timers=[],lastKey='',busy=false,lastTick=0,lobbyReady=false,sKey='',qStart=0,optimistic=-1,sending=false,finDone='',wasIn=false,rkey=null,rkeyCode='';
 const ZST={tests:0,correct:0,total:0,bronze:0,silver:0,gold:0,platinum:0};
-function onDbErr(w,e){console.warn(w,e&&e.code,e&&e.message);if(e&&e.code==='permission-denied'&&!dbWarned){const m0=me;setTimeout(()=>{if(me&&me===m0&&!dbWarned){dbWarned=true;toast('La base de datos no deja leer los datos. Revisa que has pegado las reglas de Firestore.')}},2500)}}
+function onDbErr(w,e){console.warn(w,e&&e.code,e&&e.message);if(e&&e.code==='permission-denied'&&me&&me.admin&&!roleCheck){roleCheck=1;const k=me.key;D.get('admins/'+k).then(d=>{roleCheck=0;if(!d&&me&&me.key===k)roleChanged('Ya no tienes el rol de profe.')},()=>{roleCheck=0})}if(e&&e.code==='permission-denied'&&!dbWarned){const m0=me;setTimeout(()=>{if(me&&me===m0&&!dbWarned){dbWarned=true;toast('La base de datos no deja leer los datos. Revisa que has pegado las reglas de Firestore.')}},2500)}}
 const D={get:async p=>{const s=await FB.getDoc(FB.doc(FB.db,p));return s.exists()?s.data():null},
  set:(p,d)=>FB.setDoc(FB.doc(FB.db,p),d),up:(p,d)=>FB.updateDoc(FB.doc(FB.db,p),d),del:p=>FB.deleteDoc(FB.doc(FB.db,p)),add:(c,d)=>FB.addDoc(FB.collection(FB.db,c),d),
  q(c,w,o){const cs=[];if(w)cs.push(FB.where(w[0],'==',w[1]));if(o&&o.order)cs.push(FB.orderBy(o.order,'desc'));if(o&&o.limit)cs.push(FB.limit(o.limit));const col=FB.collection(FB.db,c);return cs.length?FB.query(col,...cs):col},
@@ -995,10 +1013,11 @@ const canTest=()=>me&&(me.admin||perms[me.key]?.allowed!==false);
 const myCfg=()=>gcfg(me&&!me.admin?gOf(me.group):null);
 
 function start(m){me=m;me.st=m.st||{};me.rw=Array.isArray(m.rw)?m.rw:[];dbWarned=false;mzCat='';scr='app';tab='home';test=null;study=null;err='';orphan=null;clearInterval(deckT);$$('.ov').forEach(x=>x.remove());subscribe();render();
- if(m.admin){const r=LS.get('vb_adroom');if(r)openRoom(r)}
+ if(m.admin){if(m.email&&m.adEmail!==m.email)D.up('admins/'+m.key,{email:m.email}).catch(()=>{});const r=LS.get('vb_adroom');if(r)openRoom(r)}
  else{if(m.email&&m.accEmail!==m.email)D.up('accounts/'+m.key,{email:m.email}).catch(()=>{});const hq=HQ,c=hq||LS.get('vb_room');HQ='';clearHash();if(c){if(hq)toast('Entrando en el quiz '+hq+'…');joinRoom(c,!hq)}}}
 function unsub(){subs.forEach(u=>{try{u()}catch(e){}});subs=[]}
-function stopSession(){unsub();if(rcode)leaveRoom(null,true);test=null;study=null;selU=null;$$('.ov').forEach(x=>x.remove());me=null;verbs=[];groups=[];perms={};results=[];myRes=[];globRes=[];accounts=[];codes=[];hw=[];rkey=null;rkeyCode=''}
+function stopSession(){unsub();accAll=[];admins=[];admSet=new Set();if(rcode)leaveRoom(null,true);test=null;study=null;selU=null;$$('.ov').forEach(x=>x.remove());me=null;verbs=[];groups=[];perms={};results=[];myRes=[];globRes=[];accounts=[];codes=[];hw=[];rkey=null;rkeyCode=''}
+function roleChanged(msg){const u=FB&&FB.auth.currentUser;if(!u||!me)return;stopSession();toast(msg);scr='load';render();onAuth(u)}
 function logout(){stopSession();scr='auth';auth='home';err='';render();if(FB)FB.signOut(FB.auth).catch(()=>{})}
 const mergeRes=()=>{const m=new Map();globRes.concat(myRes).forEach(r=>m.set(r.id,r));return[...m.values()].sort((a,b)=>b.ts-a.ts)};
 function subscribe(){unsub();
@@ -1008,10 +1027,13 @@ function subscribe(){unsub();
  if(me.admin){
   subs.push(D.watch('perms',l=>{perms={};l.forEach(p=>perms[p.id]=p);refresh()}));
   subs.push(D.watch('results',l=>{globRes=l;results=mergeRes();refresh()},null,{order:'ts',limit:1000}));
-  subs.push(D.watch('accounts',l=>{accounts=l;refresh()}));
+  subs.push(D.watch('accounts',l=>{accAll=l;accounts=l.filter(a=>!admSet.has(a.id));refresh()}));
+  subs.push(D.watch('admins',l=>{if(!me)return;admins=l;admSet=new Set(l.map(x=>x.id));accounts=accAll.filter(a=>!admSet.has(a.id));refresh()}));
+  subs.push(D.watchDoc('admins/'+me.key,d=>{if(!me||!me.admin)return;if(!d)return roleChanged('Ya no tienes el rol de profe.');if(!!d.master!==!!me.master){me.master=d.master===true;if(!me.master&&tab==='roles')tab='home';render()}}));
   subs.push(D.watch('codes',l=>{codes=l.map(c=>({...c,code:c.id}));refresh()}))}
  else{
   subs.push(D.watchDoc('perms/'+me.key,p=>{perms={};if(p)perms[me.key]=p;refresh()}));
+  subs.push(D.watchDoc('admins/'+me.key,d=>{if(d&&me&&!me.admin)roleChanged('¡Ahora eres profe!')}));
   subs.push(D.watch('results',l=>{myRes=l;results=mergeRes();refresh()},['user',me.key]));
   subs.push(D.watch('results',l=>{globRes=l;results=mergeRes();refresh()},null,{order:'ts',limit:60}));
   subs.push(D.watchDoc('accounts/'+me.key,a=>{if(!me||deleting)return;if(!a){toast('Tu cuenta se ha borrado. Si quieres volver, entra con tu correo y escribe un código de grupo.');logout();return}const ch=me.group!==a.group,n0=claimable().length,k0=JSON.stringify([me.st,me.rw]);me.group=a.group;me.st=a.st||{};me.rw=Array.isArray(a.rw)?a.rw:[];if(a.full)me.name=a.full;
@@ -1022,7 +1044,7 @@ async function onAuth(u){if(registering)return;
  if(!u){if(me)stopSession();if(scr!=='auth'){scr='auth';auth=HJ?'reg':'home'}render();return}
  if(me&&me.key===u.uid)return;
  scr='load';render();
- try{const ad=await D.get('admins/'+u.uid);if(ad)return start({name:ad.name||'Profe',key:u.uid,admin:true,email:u.email});
+ try{const ad=await D.get('admins/'+u.uid);if(ad)return start({name:ad.name||'Profe',key:u.uid,admin:true,master:ad.master===true,adEmail:ad.email,email:u.email});
   const a=await D.get('accounts/'+u.uid);if(a)return start({name:a.full,key:u.uid,group:a.group,email:u.email,accEmail:a.email,st:a.st,av:a.av,rw:a.rw});
   orphan=u;scr='auth';auth='rejoin';err='';render()}
  catch(e){console.warn(e);scr='auth';auth='login';err=e&&e.code==='permission-denied'?'La base de datos no deja entrar. Revisa que has pegado las reglas de Firestore.':'No se pudo conectar. Revisa tu conexión e inténtalo otra vez.';render()}}
@@ -1039,7 +1061,7 @@ function render(){const app=$('#app');document.body.classList.toggle('focus',scr
  app.innerHTML=shell(view());refresh();
  if($('#live'))paintLive(true);
  if($('#sq'))paintStud(true)}
-const TABS=()=>me.admin?[['home','Inicio',I.home],['verbs','Verbos',I.verbs],['groups','Grupos',I.groups],['users','Usuarios',I.users]]:[['home','Inicio',I.home],['verbs','Verbos',I.verbs],['museo','Museo',I.museo]];
+const TABS=()=>me.admin?[['home','Inicio',I.home],['verbs','Verbos',I.verbs],['groups','Grupos',I.groups],['users','Usuarios',I.users],...(me.master?[['roles','Profes',I.key]]:[])]:[['home','Inicio',I.home],['verbs','Verbos',I.verbs],['museo','Museo',I.museo]];
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 function toggleFs(){const d=document,e=d.documentElement,no=()=>toast('Aquí no se puede usar pantalla completa. Prueba con F11.');try{const f=fsEl()?(d.exitFullscreen||d.webkitExitFullscreen):(e.requestFullscreen||e.webkitRequestFullscreen),p=f&&f.call(fsEl()?d:e);if(!f)no();else if(p&&p.catch)p.catch(no)}catch(x){no()}}
@@ -1049,7 +1071,7 @@ function shell(inner){const tb=TABS(),ncl=claimable().length,dot=k=>k==='museo'&
  <nav class="tabs" aria-label="Secciones">${tb.map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-t="${k}">${l}${dot(k)}</button>`).join('')}</nav>
  <div class="who">${me.admin?'':`<button class="qbtn ${tab==='quiz'?'on':''}" data-a="tab" data-t="quiz">${svgI(I.quiz,20)}Quiz</button>`}
  <button class="ib" id="sndb" data-a="snd" aria-label="${SND.on?'Silenciar':'Activar sonido'}" title="Sonido">${svgI(SND.on?I.son:I.soff)}</button>
- ${me.admin?`<span class="me"><span class="mtxt"><b>${esc(me.name)}</b></span></span>`:`<button class="me" data-a="tab" data-t="museo" aria-label="Tu museo" title="Tu museo"><span class="mtxt"><b>${esc(me.name)}</b>${gname()?`<small>${esc(gname())}</small>`:''}</span><span class="avb" id="avb">${avSvg(avFix(me.av,me.key),40)}${ncl?'<i class="dot"></i>':''}</span></button>`}
+ ${me.admin?`<span class="me"><span class="mtxt"><b>${esc(me.name)}</b>${me.master?'<small>Cuenta máster</small>':''}</span></span>`:`<button class="me" data-a="tab" data-t="museo" aria-label="Tu museo" title="Tu museo"><span class="mtxt"><b>${esc(me.name)}</b>${gname()?`<small>${esc(gname())}</small>`:''}</span><span class="avb" id="avb">${avSvg(avFix(me.av,me.key),40)}${ncl?'<i class="dot"></i>':''}</span></button>`}
  <button class="ib" data-a="acct" aria-label="Mi cuenta" title="Mi cuenta">${svgI(I.user)}</button><button class="ib" data-a="out" aria-label="Salir" title="Salir">${svgI(I.out)}</button>${me.admin&&fsOK?`<button class="ib" id="fsb" data-a="fs" aria-label="${fsEl()?'Salir de pantalla completa':'Pantalla completa'}" title="${fsEl()?'Salir de pantalla completa':'Pantalla completa'}">${svgI(fsEl()?I.fsx:I.full)}</button>`:''}</div></div></header>
  <main class="wrap main">${inner}</main>
  <nav class="bnav" aria-label="Secciones">${tb.map(([k,l,ic])=>`<button class="${tab===k?'on':''}" data-a="tab" data-t="${k}">${svgI(ic)}<span>${l}</span>${dot(k)}</button>`).join('')}</nav>`}
@@ -1057,7 +1079,7 @@ function view(){
  if(study)return studyView();
  if(test)return test.done?endView():testView();
  if(me.admin){if(tab==='home')return rcode?'<section id="live"></section>':'<section class="hero" data-r="qset"></section><section class="card" data-r="cweak"></section><section data-r="hist"></section>';
-  if(tab==='verbs')return verbsAdmin();if(tab==='groups')return groupsView();return selU?'<section data-r="ufile"></section>':usersView()}
+  if(tab==='verbs')return verbsAdmin();if(tab==='groups')return groupsView();if(tab==='roles'&&me.master)return rolesView();return selU?'<section data-r="ufile"></section>':usersView()}
  if(tab==='quiz')return '<section id="sq"></section>';
  if(tab==='museo')return '<section class="mz"><div data-r="museo"></div><div class="mz-wall" data-r="mzwall"></div></section>';
  if(tab==='verbs')return `<section class="card"><div class="gh"><h2>Tus verbos</h2>${pv().length?`<button class="btn pri" data-a="study">${svgI(I.cards,20)}Estudiar con tarjetas</button>`:''}</div><p class="mut">${gname()?'Los verbos de '+esc(gname())+' que entran en tus tests.':'Cuando tu profe te asigne un grupo verás aquí sus verbos.'}</p><div data-r="vsum"></div><label class="search"><input id="vq" type="search" placeholder="Buscar verbo" value="${esc(vq)}" autocomplete="off" aria-label="Buscar verbo"></label><div data-r="vlist"></div></section>`;
@@ -1445,6 +1467,14 @@ function cfgCard(g){const c=gcfg(g),ch=(f,v,l,on)=>`<button class="chip ${on?'on
 function hwCard(g){const L=hw.filter(h=>h.gid===g.id).sort((a,b)=>String(b.due).localeCompare(String(a.due))),st=accounts.filter(a=>a.group===g.id).sort((a,b)=>String(a.full||a.username).localeCompare(String(b.full||b.username)));if(!hwDraft||hwDraft.g!==g.id)hwDraft={g:g.id,d:nextFri(),m:'0'};
  return `<section class="card"><h2>Deberes</h2><form class="hwf" id="hwf"><label class="fld"><span>Fecha límite</span><input type="date" id="hwd" min="${todayS()}" value="${esc(hwDraft.d)}"></label><label class="fld"><span>Nota mínima</span><select id="hwm">${[['0','Cualquiera'],['5','5'],['6','6'],['8','8']].map(([v,l])=>`<option value="${v}" ${hwDraft.m===v?'selected':''}>${l}</option>`).join('')}</select></label><button class="btn pri" type="submit">Poner deberes</button></form>
  ${L.length?L.map(h=>{const dn=st.filter(a=>hwDone(h,a.id)).length,late=Date.now()>dayEnd(h.due);return `<details class="hw" data-id="hw${esc(h.id)}"><summary><span><b>${esc(fmtDay(h.due))}</b><small class="mut">Un test${+h.min?`, nota mínima ${+h.min}`:''}${late?'. Plazo cerrado':''}</small></span><span class="hwc ${st.length&&dn===st.length?'all':''}">${dn} de ${st.length} hecho</span></summary><ul class="slist">${st.map(a=>{const d=hwDone(h,a.id);return `<li><span>${esc(a.full||a.username)}</span>${d?`<span class="nst ok">Hecho, ${d.correct}/${d.total}</span>`:`<span class="nst ${late?'ko':''}">${late?'No lo hizo':'Pendiente'}</span>`}</li>`}).join('')||'<li class="mut">No hay alumnos en el grupo.</li>'}</ul><div class="row end"><button class="btn sm out-d" data-a="hwdel" data-id="${esc(h.id)}">Quitar deberes</button></div></details>`}).join(''):'<p class="empty">Sin deberes. Elige una fecha y pulsa Poner deberes; tus alumnos lo verán en su inicio.</p>'}</section>`}
+function rolesView(){return `<section class="card"><div class="gh"><h2>Profes</h2></div><p class="mut">Como cuenta máster puedes dar o quitar el rol de profe a cualquier persona con cuenta. Si un compañero no aparece, que se cree una cuenta en la web con cualquier código de grupo y saldrá aquí.</p>
+ <div class="rbar"><label class="search"><input id="rq" type="search" placeholder="Buscar por nombre o correo" value="${esc(rq)}" autocomplete="off" aria-label="Buscar por nombre o correo"></label><div class="seg" role="group" aria-label="Filtro">${[['all','Todos'],['t','Profes'],['s','Alumnos']].map(([k,l])=>`<button class="${rf2===k?'on':''}" data-a="rflt" data-f="${k}" aria-pressed="${rf2===k}">${l}</button>`).join('')}</div></div><div data-r="rlist"></div></section>`}
+function people(){const m=new Map();accAll.forEach(a=>m.set(a.id,{id:a.id,name:a.full||'',email:a.email||'',group:a.group,av:a.av,acc:true}));
+ admins.forEach(d=>{const p=m.get(d.id)||{id:d.id,name:d.name||'Profe',email:d.email||'',acc:false};p.teacher=true;p.master=d.master===true;if(!p.email&&d.email)p.email=d.email;if(!p.acc&&d.name)p.name=d.name;m.set(d.id,p)});
+ return[...m.values()].sort((a,b)=>(b.master-a.master)||(!!b.teacher-!!a.teacher)||a.name.localeCompare(b.name,'es'))}
+R.rlist=()=>{if(!me||!me.master)return'';const all=people(),q=nrm(rq),L=all.filter(p=>(rf2==='all'||(rf2==='t')===!!p.teacher)&&(!q||nrm(p.name+' '+p.email).includes(q))),nt=all.filter(p=>p.teacher).length;
+ return `<p class="mut small rcount">${all.length} ${all.length===1?'persona':'personas'}, ${nt} ${nt===1?'con rol de profe':'con rol de profe'}${q||rf2!=='all'?`. Mostrando ${L.length}.`:''}</p>${L.length?`<ul class="rlist">${L.map(p=>{const me2=p.id===me.key,g=gOf(p.group);
+  return `<li class="rrow ${p.teacher?'isT':''}">${p.acc?avTag(p.id,p.av,42):`<span class="rav">${svgI(I.key,22)}</span>`}<div class="rinfo"><b>${esc(p.name||'Sin nombre')}${me2?' (tú)':''}</b><small>${esc(p.email||'Sin correo guardado')}${p.acc&&!p.teacher?`, ${g?'grupo '+esc(g.name):'sin grupo'}`:''}</small></div><span class="rbadge ${p.master?'m':p.teacher?'t':'s'}">${p.master?'Máster':p.teacher?'Profe':'Alumno'}</span>${p.master?'<span class="rnone"></span>':`<button class="btn sm ${p.teacher?'out-d':'pri'}" data-a="rset" data-k="${esc(p.id)}" data-on="${p.teacher?0:1}">${p.teacher?'Quitar profe':'Hacer profe'}</button>`}</li>`}).join('')}</ul>`:'<p class="empty">Nadie coincide con la búsqueda.</p>'}`};
 function usersView(){return `<section class="card"><div class="gh"><h2>Usuarios</h2><div class="row"><button class="btn sm" data-a="xcsv">${svgI(I.dl,18)}Descargar notas</button><button class="btn sm" data-a="xcopy">${svgI(I.copy,18)}Copiar para Excel</button><button class="btn sm out-d" data-a="delall">Eliminar todos los alumnos</button></div></div><div data-r="ulist"></div></section>`}
 function stOf(u){const a=me&&u===me.key&&!me.admin?{st:me.st}:accounts.find(x=>x.id===u);return a&&a.st&&a.st.tests!=null?a.st:null}
 const minis=u=>{const t=trophies(u);return TR.filter(([k])=>t[k]).map(([k])=>`<span class="minit" title="${TN[k]}">${cup(k,20)}${t[k]}</span>`).join('')||'<span class="mut">–</span>'};
@@ -1610,7 +1640,11 @@ setInterval(()=>{const now=Date.now();
 /* ---------- acciones ---------- */
 const A={
  go:d=>{auth=d.m;err='';fsent='';render()},
- rjout:()=>logout(),scan:()=>scan(),scanstop:()=>{if(scanStop)scanStop()},fs:()=>toggleFs(),
+ rjout:()=>logout(),
+ rflt:d=>{rf2=d.f;paintR('rlist');$$('[data-a=rflt]').forEach(b=>{const on=b.dataset.f===rf2;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
+ rset:d=>{if(!me||!me.master)return;const p=people().find(x=>x.id===d.k);if(!p||p.master)return;const on=d.on==='1',who=`<b>${esc(p.name||'Esta persona')}</b>${p.email?` (${esc(p.email)})`:''}`;
+  modal(on?{title:'Dar rol de profe',body:`${who} podrá ver a todos los alumnos, crear grupos, poner deberes y lanzar quizzes. Si tiene la web abierta, cambiará sola.`,ok:'Hacer profe',danger:false,fn:()=>D.set('admins/'+p.id,{name:p.name||'Profe',email:p.email||'',ts:Date.now(),by:me.key}).then(()=>{sfx.ok();toast(p.name+' ya es profe')},e=>toast('No se pudo cambiar. '+saveErr(e)))}
+   :{title:'Quitar rol de profe',body:`${who} dejará de ser profe.${p.acc?' Volverá a entrar como alumno.':' Como no tiene cuenta de alumno, la próxima vez que entre tendrá que unirse a un grupo con un código.'}`,ok:'Quitar profe',fn:()=>D.del('admins/'+p.id).then(()=>toast(p.name+' ya no es profe'),e=>toast('No se pudo cambiar. '+saveErr(e)))})},scan:()=>scan(),scanstop:()=>{if(scanStop)scanStop()},fs:()=>toggleFs(),
  mzcat:d=>{mzCat=d.k;paintR('museo');paintR('mzwall');const w=$('.mz-cats');if(w){const b=w.querySelector('.on');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'})}},
  equip:d=>equip(d.k,d.v),exlock:d=>{const r=RWI[d.id];if(r){sfx.bad();toast(needTxt(r)+' para desbloquearlo.')}},
  claim:d=>claimOpen(d.id),cclose:()=>claimClose(),cnext:()=>{claimClose();const c=claimable()[0];if(c)claimOpen(c.id)},cweq:d=>{const r=RWI[d.id];claimClose();if(r){equip(r.k,r.v);toast('¡Puesto! '+avName(r.k,r.v)+' ya luce en tu avatar.')}},
@@ -1672,7 +1706,7 @@ document.addEventListener('submit',e=>{e.preventDefault();SND.init();const id=e.
  if(id==='af')doAuth(auth==='reg');else if(id==='rjf')doRejoin();else if(id==='ff')doForgot();else if(id==='pwf')savePw();else if(id==='mf')saveMyMail();else if(id==='delf')askDelMe();
  else if(id==='hwf'){const d=$('#hwd').value,m=$('#hwm').value,g=gOf(selG);if(!g)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<todayS())return toast('Elige una fecha de hoy en adelante.');D.add('homework',{gid:g.id,due:d,min:+m||0,ts:Date.now()}).then(()=>{sfx.pop();toast('Deberes puestos para el '+fmtDay(d))},()=>toast('No se pudieron poner los deberes.'))}else if(id==='vf')saveVerb();else if(id==='wf')submit(($('#g')||{}).value??'');else if(id==='jf')joinRoom(($('#rc')||{}).value);
  else if(id==='gf'){const i=$('#gn'),n=i.value.trim();if(!n)return;if(groups.some(g=>nrm(g.name)===nrm(n)))return toast('Ya hay un grupo con ese nombre.');D.add('groups',{name:n,verbs:[],ts:Date.now()}).then(r=>{selG=r.id;i.value='';sfx.pop();toast('Grupo creado. Pulsa Añadir alumnos para invitar.');paintR('glist');paintR('gdet')},()=>toast('No se pudo crear el grupo.'))}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.vk&&vd){const k=t.dataset.vk;vd[k][+t.dataset.vi]=t.value;const w=$(`[data-vallw="${k}"]`);if(w){const n=splitF(vd[k]).length;w.hidden=n<2;w.querySelector('span').textContent=n===2?'Exigir las dos':'Exigir todas'}return}if(t.dataset&&t.dataset.ves&&vd){vd.es=t.value;return}if(t.id==='vq'){vq=t.value;paintR('vlist')}else if(t.id==='n')rf.n=t.value;else if(t.id==='ap')rf.ap=t.value;else if(t.id==='c')updCode();else if(t.id==='em')rf.m=t.value;else if(t.id==='hwd'&&hwDraft)hwDraft.d=t.value;else if(t.id==='rc')t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.vk&&vd){const k=t.dataset.vk;vd[k][+t.dataset.vi]=t.value;const w=$(`[data-vallw="${k}"]`);if(w){const n=splitF(vd[k]).length;w.hidden=n<2;w.querySelector('span').textContent=n===2?'Exigir las dos':'Exigir todas'}return}if(t.dataset&&t.dataset.ves&&vd){vd.es=t.value;return}if(t.id==='vq'){vq=t.value;paintR('vlist')}else if(t.id==='n')rf.n=t.value;else if(t.id==='ap')rf.ap=t.value;else if(t.id==='c')updCode();else if(t.id==='em')rf.m=t.value;else if(t.id==='hwd'&&hwDraft)hwDraft.d=t.value;else if(t.id==='rc')t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'');else if(t.id==='rq'){rq=t.value;paintR('rlist')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.vall&&vd){const k=t.dataset.vall;vd.all=vd.all.filter(x=>x!==k);if(t.checked)vd.all.push(k);return}if(t.id==='hwm'&&hwDraft){hwDraft.m=t.value;return}if(t.id==='hwd'&&hwDraft){hwDraft.d=t.value;return}if(t.dataset&&t.dataset.ug!==undefined)D.up('accounts/'+t.dataset.ug,{group:t.value||null}).then(()=>toast('Grupo cambiado'),()=>toast('No se pudo cambiar.'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(scanStop){scanStop();return}if(clm){claimClose();return}}if(study&&!$('.ov')&&e.target.tagName!=='INPUT'){if(e.key===' '||e.key==='Enter'){e.preventDefault();A.sflip()}else if(e.key==='ArrowRight'&&study.flip)A.sknow();else if(e.key==='ArrowLeft'&&study.flip)A.sagain();return}if(!test||test.lock||test.i<0||e.target.tagName==='INPUT')return;const q=test.qs[test.i];if(q.t==='mc'&&/^[1-4]$/.test(e.key)&&+e.key<=q.o.length){SND.init();submit(null,+e.key-1)}});
 document.addEventListener('dragstart',e=>{const g=e.target.closest&&e.target.closest('[data-gdrag]');if(g){e.dataTransfer.setData('text/plain',g.dataset.gdrag);e.dataTransfer.effectAllowed='copy'}});
