@@ -402,6 +402,7 @@ tr.as .tick{background:var(--ok);border-color:var(--ok)}
 .tmpw{display:block;font-size:40px;font-weight:800;letter-spacing:.1em;color:var(--ink);text-align:center;margin:14px 0;background:var(--panel);border-radius:14px;padding:8px}
 .md #mdi{margin-top:4px}
 .md.mwide{width:min(100%,640px)}
+.verl{text-align:center;margin:14px 0 0;font-size:12.5px;opacity:.75}
 .md.wide{width:min(100%,480px);max-height:calc(100svh - 32px);overflow:auto}
 .md .gh{margin-bottom:4px}
 .small{font-size:14px}
@@ -870,6 +871,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const BASE=location.origin+location.pathname;
+const VER='4 (27 nov, 20:00)';
 let T=15000;const NQ=10,PRE=3000;
 const FORMS={inf:'Infinitive',past:'Past simple',pp:'Past participle'},FC={inf:'f1',past:'f2',pp:'f3'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1061,7 +1063,7 @@ function landing(){const d=DECK[0];
  <div class="deck" aria-hidden="true">${['Infinitive','Past simple','Past participle'].map((l,i)=>`<div class="tab t${i+1}" data-l="${l}"><b id="dk${i}">${d[i]}</b></div>`).join('')}</div><p class="es" id="dk3">${d[3]}</p></div></div>
  <div class="lact">${HQ?`<p class="notice">Inicia sesión para entrar en el quiz <b>${esc(HQ)}</b>.</p>`:''}
  <button class="btn big pri" data-a="go" data-m="login">Iniciar sesión</button><button class="btn big" data-a="go" data-m="reg">Crear cuenta</button>
- </div></section>`}
+ <p class="mut small verl">Versión ${VER}</p></div></section>`}
 function deckStart(){clearInterval(deckT);let k=0;deckT=setInterval(()=>{if(!$('#dk0')){clearInterval(deckT);return}k=(k+1)%DECK.length;const d=DECK[k];
  [0,1,2].forEach(i=>setTimeout(()=>{const b=$('#dk'+i);if(!b)return;const t=b.parentNode;t.classList.remove('flip');void t.offsetWidth;t.classList.add('flip');setTimeout(()=>{b.textContent=d[i]},calm()?0:250)},i*140));
  setTimeout(()=>{const e=$('#dk3');if(e)e.textContent=d[3]},560)},2800)}
@@ -1452,7 +1454,7 @@ R.cweak=()=>{const ids=new Set((wg==='*'?accounts:accounts.filter(a=>a.group===w
  return `<div class="gh"><h2>Lo que más falla la clase</h2>${groups.length?`<div class="chips">${[{id:'*',name:'Todos'}].concat(groups).map(g=>`<button class="chip ${wg===g.id?'on':''}" data-a="wg" data-id="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div>`:''}</div>${weakRows(weak(ids))}`};
 function acctSheet(){const u=FB.auth.currentUser;sheet(`<div class="gh"><h2>Mi cuenta</h2><button class="ib2" data-a="xsheet" aria-label="Cerrar">${svgI(I.x)}</button></div><p class="mut">${esc(me.name)}${gname()?`, grupo ${esc(gname())}`:''}<br>Entras con <b>${esc(u&&u.email||'')}</b></p>
  <h2>Cambiar la clave</h2><form id="pwf" novalidate><label class="fld"><span>Clave actual</span><input id="pw0" type="password" autocomplete="current-password"></label><label class="fld"><span>Clave nueva</span><input id="pw1" type="password" autocomplete="new-password" placeholder="Al menos 6 caracteres"></label><label class="fld"><span>Repítela</span><input id="pw2" type="password" autocomplete="new-password"></label><p class="err" id="pwe" role="alert"></p><button class="btn pri" type="submit">Cambiar la clave</button></form>
- <hr class="sep"><h2>Cambiar el correo</h2><form id="mf" novalidate><label class="fld"><span>Correo nuevo</span><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"></label><label class="fld"><span>Tu clave</span><input id="mpw" type="password" autocomplete="current-password"></label><p class="err" id="mfe" role="alert"></p><button class="btn pri" type="submit">Cambiar el correo</button></form><p class="mut small">Te mandaremos un enlace al correo nuevo. Hasta que lo pulses seguirás entrando con el de ahora.</p>${me.admin?'':`<hr class="sep"><h2>Borrar mi cuenta</h2><p class="mut small">Se borran para siempre tu cuenta, tus resultados, tus trofeos y tu avatar. No se puede deshacer.</p><form id="delf" novalidate><label class="fld"><span>Tu clave</span><input id="dpw" type="password" autocomplete="current-password"></label><p class="err" id="dfe" role="alert"></p><button class="btn out-d" type="submit">Borrar mi cuenta</button></form>`}`,'wide')}
+ <hr class="sep"><h2>Cambiar el correo</h2><form id="mf" novalidate><label class="fld"><span>Correo nuevo</span><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"></label><label class="fld"><span>Tu clave</span><input id="mpw" type="password" autocomplete="current-password"></label><p class="err" id="mfe" role="alert"></p><button class="btn pri" type="submit">Cambiar el correo</button></form><p class="mut small">Te mandaremos un enlace al correo nuevo. Hasta que lo pulses seguirás entrando con el de ahora.</p>${me.admin?`<p class="mut small verl">Versión ${VER}</p>`:`<hr class="sep"><h2>Borrar mi cuenta</h2><p class="mut small">Se borran para siempre tu cuenta, tus resultados, tus trofeos y tu avatar. No se puede deshacer.</p><form id="delf" novalidate><label class="fld"><span>Tu clave</span><input id="dpw" type="password" autocomplete="current-password"></label><p class="err" id="dfe" role="alert"></p><button class="btn out-d" type="submit">Borrar mi cuenta</button></form><p class="mut small verl">Versión ${VER}</p>`}`,'wide')}
 let deleting=false;
 function askDelMe(){const pw=($('#dpw')||{}).value||'',e=$('#dfe');if(!pw){if(e)e.textContent='Escribe tu clave para confirmarlo.';sfx.bad();return}
  modal({title:'Borrar mi cuenta',body:'Se borrarán para siempre tu cuenta, tus resultados, tus trofeos y tu avatar. Tu profe dejará de verte en la lista.',ok:'Borrar para siempre',fn:()=>delMe(pw)})}
@@ -1568,11 +1570,11 @@ async function scan(){if(scanStop)scanStop();const ov=document.createElement('di
  if(!on){ms.getTracks().forEach(t=>t.stop());return}
  const v=ov.querySelector('video');v.muted=true;v.setAttribute('playsinline','');v.srcObject=ms;try{await v.play()}catch(e){}
  let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
- const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let tries=0;
  const loop=async()=>{if(!on)return;if(!ov.isConnected){if(scanStop)scanStop();return}let code=null;
   if(v.readyState>=2&&v.videoWidth){try{if(det){const r=await det.detect(v);code=r.map(x=>qrCode(x.rawValue)).find(Boolean)||null}
-   if(!code&&window.jsQR){const W=Math.min(720,v.videoWidth),H=Math.round(v.videoHeight*W/v.videoWidth);cv.width=W;cv.height=H;cx.drawImage(v,0,0,W,H);const r=jsQR(cx.getImageData(0,0,W,H).data,W,H,{inversionAttempts:'attemptBoth'});code=r&&qrCode(r.data)}}catch(e){}}
-  if(code){on=false;ov.classList.add('hit');const h=$('#scanh');if(h)h.textContent='¡Código '+code+'!';try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}sfx.ok();const i=$('#rc');if(i)i.value=code;setTimeout(()=>{if(scanStop)scanStop();joinRoom(code)},500);return}
+   if(!code&&window.jsQR){const vw=v.videoWidth,vh=v.videoHeight;let W,H;if((tries++)%2){const sz=Math.min(vw,vh)*.62,sx=(vw-sz)/2,sy=(vh-sz)/2;W=H=Math.min(640,Math.round(sz));cv.width=W;cv.height=H;cx.drawImage(v,sx,sy,sz,sz,0,0,W,H)}else{W=Math.min(800,vw);H=Math.round(vh*W/vw);cv.width=W;cv.height=H;cx.drawImage(v,0,0,W,H)}const r=jsQR(cx.getImageData(0,0,W,H).data,W,H,{inversionAttempts:'attemptBoth'});code=r&&qrCode(r.data)}}catch(e){}}
+  if(code){on=false;ov.classList.add('hit');const h=$('#scanh');if(h)h.textContent='¡Código '+code+'! Entrando…';try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}sfx.ok();const i=$('#rc');if(i)i.value=code;setTimeout(()=>{if(scanStop)scanStop();joinRoom(code)},500);return}
   setTimeout(loop,det?80:140)};loop()}
 function streak(){let s=0;for(let i=room.qi;i>=0;i--){const a=answers.find(x=>x.qi===i&&x.key===me.key);if(a&&a.c===qc(i))s++;else break}return s}
 function studHTML(mine){const st=room.st,q=room.qs[room.qi]||room.qs[0];
@@ -1669,6 +1671,10 @@ document.addEventListener('dragend',()=>$$('tr.over').forEach(r=>r.classList.rem
 document.addEventListener('drop',e=>{const r=e.target.closest&&e.target.closest('tr[data-vid]'),g=e.dataTransfer.getData('text/plain');if(r&&g){e.preventDefault();r.classList.remove('over');toggleV(g,r.dataset.vid,true)}});
 
 /* ---------- arranque ---------- */
+console.info('Verbos irregulares, versión '+VER);
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#(join|quiz)-([A-Za-z0-9]+)$/);if(!m)return;const c=m[2].toUpperCase();
+ if(m[1]==='join'){if(!me){HJ=c;rf.c=c;if(scr==='auth'){auth='reg';render()}}clearHash();return}
+ clearHash();if(!me){HQ=c;if(scr==='auth')render();return}if(me.admin||rcode===c)return;if(test&&!test.done){HQ=c;return toast('Termina el test y entra después en el quiz '+c+'.')}$$('.ov.sheet').forEach(x=>x.remove());joinRoom(c)});
 (async()=>{document.body.insertAdjacentHTML('afterbegin',AVDEFS);render();const to=setTimeout(()=>{if(!FB){scr='nodb';render()}},15000);
  FB=await window.FBREADY;clearTimeout(to);if(!FB){scr='nodb';render();return}
  FB.onAuthStateChanged(FB.auth,u=>{onAuth(u)})})();
