@@ -1,34 +1,37 @@
 # Verbos irregulares
 
-Web para practicar los verbos irregulares en inglés: tests con tiempo, repaso de fallos, tarjetas, deberes, trofeos y quiz en directo para la clase.
+Web para practicar los verbos irregulares en inglés: tests con tiempo, repaso de fallos, tarjetas, deberes, trofeos, avatares con museo de recompensas y quiz en directo para la clase.
 
 Funciona con **GitHub Pages** (la web) y **Firebase** (cuentas y base de datos), las dos gratis.
 
 ## Archivos
 
 - `index.html`: la web entera.
-- `firestore.rules`: las reglas de seguridad de la base de datos. No hace falta que estén en GitHub, pero sirven de copia.
+- `firestore.rules`: las reglas de seguridad de la base de datos. Se pegan en Firebase; en GitHub solo sirven de copia.
+- `correo-clave.html`: el texto del correo de recuperar la clave. Se pega en Firebase; en GitHub solo sirve de copia.
 
-## Puesta en marcha
+Dirección de la web: https://idimsilent.github.io/verbos/
 
-1. **Firebase → Authentication → Método de acceso**: activa *Correo electrónico/contraseña*.
-2. **Authentication → Configuración → Dominios autorizados**: añade `idimsilent.github.io`.
-3. **Firestore (en Databases & Storage) → pestaña Reglas**: borra lo que haya, pega el contenido de `firestore.rules` y pulsa **Publicar**.
-4. **Cuenta del profe**:
-   1. Authentication → Usuarios → **Agregar usuario**. Escribe tu correo y una clave.
-   2. Copia el **UID** que aparece en la lista.
-   3. Firestore → pestaña Datos → **Iniciar colección**. ID de la colección: `admins`.
-   4. ID del documento: pega el UID. Añade un campo `name` de tipo *string* con tu nombre. Guarda.
-5. **GitHub**: sube `index.html` al repositorio. Después, Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)` → Save.
-6. Abre la web, entra con tu correo y tu clave de profe, pega los verbos en **Verbos → Pegar una lista de verbos** y crea los grupos en **Grupos**.
+## Configuración de Firebase
+
+1. **Authentication → Método de acceso**: *Correo electrónico/contraseña* activado.
+2. **Authentication → Configuración → Dominios autorizados**: `idimsilent.github.io`.
+3. **Firestore → Reglas**: pegar `firestore.rules` y pulsar **Publicar**.
+4. **Cuenta de profe**: Authentication → Usuarios → Agregar usuario. Copiar su UID. En Firestore, colección `admins`, documento con ese UID y un campo `name` (texto).
+5. **Cuenta máster** (la que da y quita el rol de profe): en ese mismo documento de `admins`, añadir el campo `master` de tipo *boolean* con valor `true`.
+6. **Correos**:
+   - Configuración del proyecto → General: rellenar *Nombre público* (`Verbos irregulares`) y *Correo electrónico de asistencia*.
+   - Authentication → Plantillas: *Idioma de la plantilla* en Español.
+   - Restablecimiento de contraseña: remitente `Verbos irregulares`, asunto `Crea tu clave nueva de Verbos irregulares`, mensaje = contenido de `correo-clave.html`.
+   - *Personalizar URL de acción*: `https://idimsilent.github.io/verbos/`.
 
 ## Qué se guarda de cada alumno
 
-Nombre y apellido, correo, grupo y resultados de los tests. Las claves las guarda Firebase cifradas: nadie puede verlas, tampoco el profe. Si un alumno olvida la clave, pulsa *¿Has olvidado tu clave?* y Firebase le manda un enlace a su correo.
+Nombre y apellido, correo, grupo, resultados, trofeos, avatar y recompensas abiertas. Las claves las guarda Firebase cifradas: nadie puede verlas. Cada alumno puede borrar su cuenta y todos sus datos desde *Mi cuenta*.
 
-## Borrar alumnos
+## Profes
 
-Al eliminar un alumno desde la web se borran su cuenta del grupo y sus resultados. Su acceso con correo sigue existiendo en Authentication → Usuarios; bórralo allí si quieres quitarlo del todo. Si no lo borras, el alumno puede volver a entrar con un código de grupo nuevo.
+La cuenta máster tiene la pestaña **Profes**: ahí ve a todas las personas con cuenta y puede dar o quitar el rol de profe. Para que un compañero aparezca, tiene que crearse antes una cuenta en la web con cualquier código de grupo.
 
 ## Límites del plan gratuito
 
